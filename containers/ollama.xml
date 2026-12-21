@@ -37,7 +37,7 @@ Docs: https://docs.ollama.com/
   <Category>AI: Other:</Category>
   <WebUI>http://[IP]:[PORT:11434]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/templates/ollama.xml</TemplateURL>
-  <Icon>https://ollama.ai/public/ollama.png</Icon>
+  <Icon>https://raw.githubusercontent.com/Joly0/unraid-templates/main/icons/ollama-icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
   <CPUset/>
