@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>netbird-sidecar</Name>
+  <Repository>netbirdio/netbird:latest</Repository>
+  <Registry>https://hub.docker.com/r/netbirdio/netbird</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Joly0/unraid-templates/issues</Support>
+  <Project>https://github.com/netbirdio/netbird</Project>
+  <Overview>NetBird client in its own container, meant to be shared by other containers. It joins a NetBird network, and every container that uses it as its network joins it too, so all of them together share one NetBird IP and one set of ports. Unlike a client on the host network, this one has its own network stack, so it can run beside the NetBird plugin, which connects the server itself.
+
+Setup:
+1. Start this container with a setup key from the NetBird dashboard so that it registers as a peer.
+2. For every container that should join the NetBird network, set its Network Type to container:netbird-sidecar.
+3. Remove the port mappings of those containers and add their ports to this container instead, because a container that uses another container as its network cannot publish ports of its own. The containers behind this one all share one set of ports, so do not use the same port twice.
+4. Put this container above them in the autostart order, so that it is up before they start.
+5. If you restart this container by hand, restart the containers behind it too, so that they get their network back.</Overview>
+  <Category>Network:VPN</Category>
+  <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/containers/netbird-sidecar.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/Joly0/unraid-templates/refs/heads/main/icons/netbird-icon.png</Icon>
+  <ExtraParams>--cap-add=NET_ADMIN --restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <Config Name="Appdata" Target="/var/lib/netbird" Default="/mnt/user/appdata/netbird-sidecar" Mode="rw" Description="Where NetBird keeps its identity and private key. Deleting this folder means the peer has to be registered again." Type="Path" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Tunnel Device" Target="" Default="/dev/net/tun" Mode="" Description="Kernel tunnel device NetBird needs for its VPN interface. The containers behind this one cannot use NetBird without it." Type="Device" Display="advanced" Required="true" Mask="false">/dev/net/tun</Config>
+  <Config Name="Management URL" Target="NB_MANAGEMENT_URL" Default="https://api.netbird.io:443" Mode="" Description="Address of the NetBird management service. Change it only if you run NetBird self-hosted." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Setup Key" Target="NB_SETUP_KEY" Default="" Mode="" Description="Setup key from the NetBird dashboard. Only needed for the first start so the peer can register, and it can be cleared afterwards. Do not use an ephemeral key." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Peer Hostname" Target="NB_HOSTNAME" Default="unraid-docker" Mode="" Description="Name under which this peer shows up in NetBird, used when it registers." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Log Level" Target="NB_LOG_LEVEL" Default="info" Mode="" Description="How much to log." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>

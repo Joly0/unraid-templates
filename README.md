@@ -7,6 +7,7 @@ My Docker templates and plugins for Unraid. You can install them from **Communit
 - [finscope](https://github.com/netz-sg/finscope)
 - [gluetun-webui](https://github.com/Sir-Scuzza/gluetun-webui)
 - [LiteLLM](https://github.com/BerriAI/litellm)
+- [netbird-sidecar](https://github.com/netbirdio/netbird)
 - [NPMplus](https://github.com/ZoeyVid/NPMplus)
 - [ollama](https://ollama.com/)
 - [ontime](https://github.com/cpvalente/ontime)
