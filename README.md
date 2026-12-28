@@ -1,32 +1,50 @@
-# Community Apps Starter Template
+# Unraid templates
 
-Use this repository as a GitHub template when you want a clean starting point for a new Community Apps submission repository.
+My Docker templates and plugins for Unraid. You can install them from **Community Apps**: open the **Apps** tab on your server and search for the name.
 
-## Quick Start
+## Docker containers
 
-1. Click **Use this template** on GitHub and create your own repository.
-2. Replace the placeholder values in `ca_profile.xml`, `templates/example-app.xml`, and `plugins/example-plugin.xml`.
-3. Replace `icon.svg` with your own repository icon, or update `ca_profile.xml` to point at a hosted icon you control.
-4. Keep one XML file per Docker app under `templates/`.
-5. Keep one XML wrapper per plugin under `plugins/`.
-6. Delete the example files you do not need.
-7. Commit and push your repository.
-8. Run **Validate** and **Scan** in the Community Apps submit flow: `/submit`.
+- [finscope](https://github.com/netz-sg/finscope)
+- [gluetun-webui](https://github.com/Sir-Scuzza/gluetun-webui)
+- [LiteLLM](https://github.com/BerriAI/litellm)
+- [Lodestone](https://github.com/Lodestone-Team/lodestone)
+- [NPMplus](https://github.com/ZoeyVid/NPMplus)
+- [ollama](https://ollama.com/)
+- [ontime](https://github.com/cpvalente/ontime)
+- [open-webui](https://github.com/open-webui/open-webui)
+- [WindowsinDocker](https://github.com/dockur/windows)
+- [zerobyte-agent](https://zerobyte.app/)
 
-## Starter Files
+Deprecated, no longer maintained here:
 
-- `README.md`: onboarding notes for whoever maintains the repository.
-- `LICENSE`: starter MIT license text. Replace the placeholder copyright line.
-- `.gitignore`: keeps common OS junk out of the repo.
-- `icon.svg`: starter repository icon referenced by `ca_profile.xml`.
-- `ca_profile.xml`: repository overview and support metadata shown in Community Apps.
-- `templates/example-app.xml`: starter Docker application template.
-- `plugins/example-plugin.xml`: starter plugin wrapper.
+- [chatbot-ollama](https://github.com/ivanfioravanti/chatbot-ollama)
+- [dokemon-agent](https://dokemon.dev/)
+- [dokemon](https://dokemon.dev/)
+- [lobe-chat](https://github.com/lobehub/lobe-chat)
+- [opencloud](https://opencloud.eu/)
 
-## Submission Notes
+## Plugins
 
-- Keep `ca_profile.xml` in the repository root.
-- Every Docker app entry needs a `<Repository>` tag.
-- Every plugin entry needs a `<PluginURL>` tag.
-- Keep each template's `TemplateURL` pointed at the raw GitHub URL for that exact XML file.
-- Use an OSI-approved license before submitting.
+- [Pangolin CLI](https://github.com/Joly0/unraid-pangolin_cli)
+- [Pangolin Newt](https://github.com/Joly0/unraid-pangolin_newt)
+
+## Help
+
+- **The app itself has a problem:** ask in the project linked above.
+- **The template is wrong or outdated:** open an [issue](https://github.com/Joly0/unraid-templates/issues) in this repository.
+
+## Working on the templates
+
+- `containers/`: one XML file per Docker container.
+- `plugins/`: one XML file per plugin.
+- `icons/`: icons used by the templates.
+- `docs/xml-reference.md`: all XML options that Unraid supports. Generated, do not edit it by hand.
+- `ca_profile.xml`: the profile shown in Community Apps.
+
+This command updates the XML reference, and lists new and removed options and wrong categories in the templates:
+
+```bash
+python3 scripts/update-xml-reference.py
+```
+
+A GitHub Action runs it once a month and opens a pull request if Unraid changed something.

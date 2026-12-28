@@ -31,6 +31,6 @@ The API works with the config file alone. The web UI login, virtual keys and spe
   Example can be found here:&#xD;
   https://github.com/BerriAI/litellm/tree/main/litellm/proxy/example_config_yaml</Requires>
   <Config Name="Config" Target="/app/config.yaml" Default="/mnt/user/appdata/litellm/config.yaml" Mode="rw" Description="The config file itself, not a folder. Create it before the first start, otherwise Docker creates a folder with this name. The container runs as user 65532, which must be able to read it." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/litellm/config.yaml</Config>
-  <Config Name="API/WebUI" Target="4000" Default="4000" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">4000</Config>
+  <Config Name="API/WebUI" Target="4000" Default="4000" Mode="tcp" Description="Port for the API and the web interface." Type="Port" Display="always" Required="false" Mask="false">4000</Config>
   <Config Name="Master Key" Target="LITELLM_MASTER_KEY" Default="" Mode="" Description="Key for API and management calls. Also the web UI password (user admin), but the web UI only works with a database, see the description. Start it with sk-, for example: echo sk-$(openssl rand -hex 32)" Type="Variable" Display="always" Required="true" Mask="true"/>
 </Container>

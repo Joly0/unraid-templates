@@ -24,8 +24,8 @@
   <DonateText/>
   <DonateLink/>
   <Requires>Jellyfin</Requires>
-  <Config Name="WebUI" Target="80" Default="" Mode="tcp" Description="" Type="Port" Display="always" Required="true" Mask="false">4687</Config>
-  <Config Name="Data path" Target="/data" Default="" Mode="rw" Description="" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/finscope</Config>
-  <Config Name="Database path variable" Target="DB_PATH" Default="" Mode="" Description="" Type="Variable" Display="advanced-hide" Required="false" Mask="false">/data/finscope.db</Config>
+  <Config Name="WebUI" Target="80" Default="" Mode="tcp" Description="Port for the web interface." Type="Port" Display="always" Required="true" Mask="false">4687</Config>
+  <Config Name="Data path" Target="/data" Default="" Mode="rw" Description="Where FinScope keeps its database and settings." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/finscope</Config>
+  <Config Name="Database path variable" Target="DB_PATH" Default="" Mode="" Description="Location of the database inside the container. No need to change it." Type="Variable" Display="advanced-hide" Required="false" Mask="false">/data/finscope.db</Config>
   <TailscaleStateDir/>
 </Container>

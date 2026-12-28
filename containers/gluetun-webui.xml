@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>gluetun-webui</Name>
+  <Repository>scuzza/gluetun-webui:latest</Repository>
+  <Registry>https://hub.docker.com/r/scuzza/gluetun-webui</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Sir-Scuzza/gluetun-webui/issues</Support>
+  <Project>https://github.com/Sir-Scuzza/gluetun-webui</Project>
+  <ReadMe>https://github.com/Sir-Scuzza/gluetun-webui/blob/main/README.md</ReadMe>
+  <Overview>Web interface for the Gluetun VPN container. Shows the VPN status, public IP, location, server, port forwarding and DNS, and can start and stop the VPN.
+
+Setup in Gluetun:
+1. Publish the port of its control server (8000), so this container can reach it.
+2. Turn on a login for the control server, for example with the variable HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE set to {"auth":"apikey","apikey":"YOUR_KEY"}. Enter the same key in this template.
+
+More than one Gluetun: add the variables GLUETUN_1_URL, GLUETUN_1_NAME and GLUETUN_1_API_KEY, then GLUETUN_2_URL and so on (up to 20). They replace the single Gluetun settings below.
+
+ATTENTION: This web interface has no login of its own. Everyone who can open it can stop the VPN, so do not expose it to the internet without a login in front of it.</Overview>
+  <Category>Network:VPN Network:Management</Category>
+  <WebUI>http://[IP]:[PORT:3000]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/containers/gluetun-webui.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/Joly0/unraid-templates/main/icons/gluetun-webui-icon.png</Icon>
+  <ExtraParams>--read-only --tmpfs=/tmp --cap-drop=ALL --security-opt=no-new-privileges</ExtraParams>
+  <PostArgs/>
+  <ExtraSearchTerms>gluetun vpn wireguard openvpn dashboard monitor</ExtraSearchTerms>
+  <Requires>A running //Gluetun\\ container.</Requires>
+  <License>MIT</License>
+  <Screenshot>https://raw.githubusercontent.com/Sir-Scuzza/gluetun-webui/main/image-1.png</Screenshot>
+  <Config Name="WebUI Port" Target="3000" Default="3000" Mode="tcp" Description="Port for the web interface." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Gluetun URL" Target="GLUETUN_CONTROL_URL" Default="" Mode="" Description="Address of the Gluetun control server, for example http://SERVER_IP:8000. If both containers are in the same custom Docker network, http://CONTAINER_NAME:8000 works too." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Gluetun API Key" Target="GLUETUN_API_KEY" Default="" Mode="" Description="API key of the Gluetun control server. Leave empty if you use a username and password." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Gluetun Username" Target="GLUETUN_USER" Default="" Mode="" Description="Only if the control server uses a username and password instead of an API key." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Gluetun Password" Target="GLUETUN_PASSWORD" Default="" Mode="" Description="Only if the control server uses a username and password instead of an API key." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Behind Reverse Proxy" Target="TRUST_PROXY" Default="false|true" Mode="" Description="Set to true only if you open the web interface through a reverse proxy." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>

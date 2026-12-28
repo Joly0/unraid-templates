@@ -31,19 +31,18 @@ You can read more about the variables and ports you can use for this image here 
   <DonateText/>
   <DonateLink/>
   <Requires/>
-  <Config Name="Data" Target="/data" Default="/mnt/cache/appdata/npmplus/data/" Mode="rw" Description="" Type="Path" Display="always" Required="false" Mask="false">/mnt/cache/appdata/npmplus/data/</Config>
-  <Config Name="Certificates" Target="/etc/letsencrypt" Default="/mnt/cache/appdata/npmplus/letsencrypt/" Mode="rw" Description="REMOVE THIS IF YOU INSTALL FRESH! Only needed for initial migration from original nginx-proxy-manager to this fork, remove after migration" Type="Path" Display="always" Required="false" Mask="false">/mnt/cache/appdata/npmplus/letsencrypt/</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/npmplus/data/" Mode="rw" Description="Hosts, certificates, database and logs of NPMplus. Back up this folder." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/npmplus/data/</Config>
+  <Config Name="Certificates" Target="/etc/letsencrypt" Default="" Mode="rw" Description="Only for a migration from nginx-proxy-manager: its letsencrypt folder. Leave empty for a new install, and empty it again after the migration." Type="Path" Display="always" Required="false" Mask="false"></Config>
   
-  <Config Name="WebUI" Target="81" Default="81" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">81</Config>
-  <Config Name="HTTP Port" Target="80" Default="" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">80</Config>
-  <Config Name="HTTPS Port (TCP)" Target="443" Default="" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">443</Config>
-  <Config Name="HTTPS Port (UDP)" Target="443" Default="" Mode="udp" Description="HTTP/3 (QUIC) also needs the HTTPS port for UDP" Type="Port" Display="always" Required="false" Mask="false">443</Config>
-  <Config Name="PUID" Target="PUID" Default="" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">99</Config>
-  <Config Name="PGID" Target="PGID" Default="" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">100</Config>
-  <Config Name="Timezone" Target="TZ" Default="" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">Europe/Berlin</Config>
+  <Config Name="WebUI" Target="81" Default="81" Mode="tcp" Description="Port for the admin web interface. Open it with https://" Type="Port" Display="always" Required="false" Mask="false">81</Config>
+  <Config Name="HTTP Port" Target="80" Default="" Mode="tcp" Description="Forward port 80 of your router to this port. Unraid itself uses 80 by default, so change one of them." Type="Port" Display="always" Required="false" Mask="false">80</Config>
+  <Config Name="HTTPS Port (TCP)" Target="443" Default="" Mode="tcp" Description="Forward port 443 (TCP) of your router to this port. Unraid itself may use 443, so change one of them." Type="Port" Display="always" Required="false" Mask="false">443</Config>
+  <Config Name="HTTPS Port (UDP)" Target="443" Default="" Mode="udp" Description="Same port as above, but UDP. Needed for HTTP/3 (QUIC). Forward it in your router too." Type="Port" Display="always" Required="false" Mask="false">443</Config>
+  <Config Name="PUID" Target="PUID" Default="" Mode="" Description="User that NPMplus runs as. 99 is the Unraid default (nobody)." Type="Variable" Display="always" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="" Mode="" Description="Group that NPMplus runs as. 100 is the Unraid default (users)." Type="Variable" Display="always" Required="false" Mask="false">100</Config>
   
   <Config Name="Enable Goaccess" Target="GOA" Default="false" Mode="" Description="If you want to use Goaccess instead of logrotate, set this to true. The dashboard is then served under /goaccess of the NPMplus web UI, for logged in admins only" Type="Variable" Display="always" Required="false" Mask="false">false</Config>
-  <Config Name="WebServer" Target="/var/www" Default="/mnt/cache/appdata/npmplus/www" Mode="rw" Description="Optional, if you want to use it as webserver for html/php" Type="Path" Display="advanced" Required="false" Mask="false">/mnt/cache/appdata/npmplus/www</Config>
+  <Config Name="WebServer" Target="/var/www" Default="/mnt/user/appdata/npmplus/www" Mode="rw" Description="Optional, if you want to use it as webserver for html/php" Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/npmplus/www</Config>
   <Config Name="Cookie Secret" Target="COOKIE_SECRET" Default="" Mode="" Description="Keeps you logged in to the web UI across restarts. At least 64 characters, for example from: openssl rand -hex 32. Empty creates a new secret at every start." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Trust Cloudflare" Target="TRUST_CLOUDFLARE" Default="false|true" Mode="" Description="Set to true if your domains go through the Cloudflare proxy, so logs and access lists see the real visitor IP." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Trusted Proxies" Target="TRUST_IP" Default="" Mode="" Description="IPs or subnets of other reverse proxies in front of NPMplus, separated by spaces, for example 10.0.0.0/8 192.168.1.5" Type="Variable" Display="advanced" Required="false" Mask="false"/>

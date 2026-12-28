@@ -1,0 +1,50 @@
+# Checks once a month whether Unraid changed the XML options for templates.
+# If so, it opens a pull request with the updated docs/xml-reference.md.
+name: Update XML reference
+
+on:
+  # When the check runs: 05:17 UTC on the first day of each month.
+  # More often is not useful, the options rarely change.
+  schedule:
+    - cron: "17 5 1 * *"
+  # Adds a "Run workflow" button in the Actions tab for a check by hand.
+  workflow_dispatch:
+
+# Rights of the workflow: push a branch and open a pull request, nothing else.
+# Also needs this repository setting: Settings > Actions > General >
+# "Allow GitHub Actions to create and approve pull requests".
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    # Stops a run that hangs, for example when the Unraid site does not answer.
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      # Fails, and GitHub sends an email, if the page layout has changed.
+      - name: Run the update script
+        run: |
+          set -o pipefail
+          python3 scripts/update-xml-reference.py | tee "$RUNNER_TEMP/report.txt"
+
+      - name: Open a pull request if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # A new branch per run, so an older open pull request is never overwritten.
+          BRANCH: xml-reference-${{ github.run_id }}
+        run: |
+          if git diff --quiet -- docs; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -m "Update XML reference" -- docs
+          git push origin "$BRANCH"
+          { echo 'Unraid changed its XML reference. Output of the script (+ new tag, - removed tag):'; echo '```'; cat "$RUNNER_TEMP/report.txt"; echo '```'; } > "$RUNNER_TEMP/body.md"
+          gh pr create --head "$BRANCH" --title "Update XML reference" --body-file "$RUNNER_TEMP/body.md"

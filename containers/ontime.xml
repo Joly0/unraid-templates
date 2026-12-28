@@ -28,8 +28,8 @@ With Ontime, you can plan, track your schedule, manage automation and cross-depa
   <DonateText/>
   <DonateLink/>
   <Requires/>
-  <Config Name="Config" Target="/data/" Default="/mnt/user/appdata/ontime" Mode="rw" Description="" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/ontime</Config>
-  <Config Name="WebUI" Target="4001" Default="4001" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">4001</Config>
-  <Config Name="OSC input" Target="8888" Default="8888" Mode="udp" Description="" Type="Port" Display="always" Required="false" Mask="false">8888</Config>
-  <Config Name="OSC output" Target="9999" Default="9999" Mode="udp" Description="" Type="Port" Display="always" Required="false" Mask="false">9999</Config>
+  <Config Name="Config" Target="/data/" Default="/mnt/user/appdata/ontime" Mode="rw" Description="Where Ontime keeps its projects and settings." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/ontime</Config>
+  <Config Name="WebUI" Target="4001" Default="4001" Mode="tcp" Description="Port for the web interface." Type="Port" Display="always" Required="false" Mask="false">4001</Config>
+  <Config Name="OSC input" Target="8888" Default="8888" Mode="udp" Description="UDP port on which Ontime receives OSC commands from other devices." Type="Port" Display="always" Required="false" Mask="false">8888</Config>
+  <Config Name="OSC output" Target="9999" Default="9999" Mode="udp" Description="UDP port for OSC messages from Ontime to other devices." Type="Port" Display="always" Required="false" Mask="false">9999</Config>
 </Container>

@@ -24,6 +24,6 @@
   <DonateText/>
   <DonateLink/>
   <Requires/>
-  <Config Name="service" Target="16662" Default="" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">16662</Config>
-  <Config Name="lodestone" Target="/home/user/.lodestone" Default="" Mode="rw" Description="" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/lodestone</Config>
+  <Config Name="service" Target="16662" Default="" Mode="tcp" Description="Port of Lodestone. The dashboard and the desktop app connect to it." Type="Port" Display="always" Required="false" Mask="false">16662</Config>
+  <Config Name="lodestone" Target="/home/user/.lodestone" Default="" Mode="rw" Description="Where Lodestone keeps its settings and the game servers." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/lodestone</Config>
 </Container>
