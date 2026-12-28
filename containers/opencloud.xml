@@ -20,7 +20,7 @@ Before first run: &#xD;
   <Category/>
   <WebUI>https://[IP]:[PORT:9200]</WebUI>
   <TemplateURL/>
-  <Icon>https://avatars.githubusercontent.com/u/188916550?s=200&amp;amp;v=4</Icon>
+  <Icon>https://raw.githubusercontent.com/Joly0/unraid-templates/main/icons/opencloud-icon.png</Icon>
   <ExtraParams>--entrypoint /bin/sh</ExtraParams>
   <PostArgs>-c "opencloud init || true; opencloud server"</PostArgs>
   <CPUset/>

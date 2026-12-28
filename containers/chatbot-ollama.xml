@@ -9,16 +9,20 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/ivanfioravanti/chatbot-ollama/issues</Support>
   <Project>https://github.com/ivanfioravanti/chatbot-ollama</Project>
-  <Overview>Chatbot Ollama is an open source chat UI for Ollama</Overview>
+  <Deprecated>true</Deprecated>
+  <Overview>DEPRECATED: chatbot-ollama has had no updates since September 2025. Existing installs keep running. For a maintained chat UI for Ollama, use the open-webui template instead.
+
+Chatbot Ollama is an open source chat UI for Ollama</Overview>
   <Category>AI: Tools: Network:Web</Category>
-  <WebUI>http://[IP][PORT:3000]</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/templates/chatbot-ollama.xml</TemplateURL>
+  <WebUI>http://[IP]:[PORT:3000]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/containers/chatbot-ollama.xml</TemplateURL>
   <Icon>https://github.com/ivanfioravanti/chatbot-ollama/blob/main/public/favicon.png?raw=true</Icon>
-  <ExtraParams/>
+  <ExtraParams>--add-host=host.docker.internal:host-gateway</ExtraParams>
   <PostArgs/>
   <CPUset/>
   <DonateText/>
   <DonateLink/>
   <Requires/>
   <Config Name="WebUI" Target="3000" Default="3000" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">3000</Config>
+  <Config Name="Ollama Server URL" Target="OLLAMA_HOST" Default="http://host.docker.internal:11434" Mode="" Description="Address of Ollama. The default reaches an Ollama container on this server in bridge mode. Otherwise use http://SERVER_IP:11434" Type="Variable" Display="always" Required="true" Mask="false"/>
 </Container>

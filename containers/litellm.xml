@@ -12,8 +12,8 @@
   <Overview>LiteLLM provides a proxy server to manage auth, loadbalancing, and spend tracking across 100+ LLMs. All in the OpenAI format.</Overview>
   <Category>AI: Tools: Network:Web</Category>
   <WebUI>http://[IP]:[PORT:4000]/ui</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/templates/litellm.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/BerriAI/litellm/refs/heads/main/ui/litellm-dashboard/src/app/favicon.ico</Icon>
+  <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/containers/litellm.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/Joly0/unraid-templates/main/icons/litellm-icon.png</Icon>
   <ExtraParams/>
   <PostArgs>--config /app/config.yaml --detailed_debug</PostArgs>
   <CPUset/>
@@ -21,7 +21,8 @@
   <DonateLink/>
   <Requires>Requires the config.yaml to be placed manually at the volume location&#xD;
   Example can be found here:&#xD;
-  https://github.com/BerriAI/litellm/blob/main/proxy_server_config.yaml</Requires>
-  <Config Name="Config" Target="/app" Default="/mnt/user/appdata/litellm" Mode="rw" Description="" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/litellm/litellm_config.yaml</Config>
+  https://github.com/BerriAI/litellm/tree/main/litellm/proxy/example_config_yaml</Requires>
+  <Config Name="Config" Target="/app/config.yaml" Default="/mnt/user/appdata/litellm/config.yaml" Mode="rw" Description="The config file itself, not a folder. Create it before the first start, otherwise Docker creates a folder with this name. The container runs as user 65532, which must be able to read it." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/litellm/config.yaml</Config>
   <Config Name="API/WebUI" Target="4000" Default="4000" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">4000</Config>
+  <Config Name="Master Key" Target="LITELLM_MASTER_KEY" Default="" Mode="" Description="Password for the web UI (user admin) and key for management calls. Start it with sk-, for example: echo sk-$(openssl rand -hex 32)" Type="Variable" Display="always" Required="true" Mask="true"/>
 </Container>

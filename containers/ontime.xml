@@ -14,7 +14,7 @@ With Ontime, you can plan, track your schedule, manage automation and cross-depa
 </Overview>
   <Category>Tools: Network:Web Productivity:</Category>
   <WebUI>http://[IP]:[PORT:4001]/</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/templates/ontime.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/containers/ontime.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/cpvalente/ontime/master/apps/client/src/assets/images/ontime-logo.svg</Icon>
   <ExtraParams/>
   <PostArgs/>

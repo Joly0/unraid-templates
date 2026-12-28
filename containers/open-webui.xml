@@ -3,10 +3,7 @@
   <Name>open-webui</Name>
   <Repository>ghcr.io/open-webui/open-webui:main</Repository>
   <Registry>https://github.com/open-webui/open-webui/pkgs/container/open-webui</Registry>
-  <Branch>
-    <Tag>main</Tag>
-    <TagDescription>Standard container</TagDescription>
-  </Branch>
+  <DefaultTagDescription>Standard container</DefaultTagDescription>
   <Branch>
     <Tag>slim</Tag>
     <TagDescription>For environments with limited storage or bandwidth, Open WebUI offers slim image variants that exclude pre-bundled models. These images are significantly smaller but download required models (whisper, embedding models) on first use.</TagDescription>
@@ -23,13 +20,13 @@ ChatGPT-Style Web Interface for various LLM runners, including Ollama and OpenAI
 IMPORTANT: Make sure to add the following environment variable to your ollama container&#xD;
 - OLLAMA_ORIGINS=*&#xD;
   &#xD;
-Set your OpenAI API key (not persistant)&#xD;
+Set your OpenAI API key (not persistent)&#xD;
 - OPENAI_API_KEY</Overview>
   <Category>AI: Tools: Network:Web</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/templates/open-webui.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/containers/open-webui.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/open-webui/open-webui/main/static/favicon.png</Icon>
-  <ExtraParams/>
+  <ExtraParams>--add-host=host.docker.internal:host-gateway</ExtraParams>
   <PostArgs/>
   <CPUset/>
   <DonateText/>
@@ -39,14 +36,14 @@ Set your OpenAI API key (not persistant)&#xD;
   <Config Name="WebUI Port" Target="8080" Default="8080" Mode="tcp" Description="Sets the port to run Open WebUI from." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
   <Config Name="WEBUI_SECRET_KEY" Target="WEBUI_SECRET_KEY" Default="" Mode="" Description="You MUST set WEBUI_SECRET_KEY to a secure, persistent value. Example command: openssl rand -base64 48" Type="Variable" Display="always" Required="true" Mask="true"/>
   <Config Name="ENABLE_OLLAMA_API" Target="ENABLE_OLLAMA_API" Default="true|false" Mode="" Description="Enables the use of Ollama APIs." Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="OLLAMA_BASE_URL" Target="OLLAMA_BASE_URL" Default="http://localhost:11434" Mode="" Description="Configures the Ollama backend URL." Type="Variable" Display="always" Required="false" Mask="false">http://localhost:11434</Config>
+  <Config Name="OLLAMA_BASE_URL" Target="OLLAMA_BASE_URL" Default="http://host.docker.internal:11434" Mode="" Description="Address of Ollama. The default reaches an Ollama container on this server in bridge mode. Otherwise use http://SERVER_IP:11434" Type="Variable" Display="always" Required="false" Mask="false">http://host.docker.internal:11434</Config>
   <Config Name="ENABLE_OPENAI_API" Target="ENABLE_OPENAI_API" Default="true|false" Mode="" Description="Enables the use of OpenAI APIs." Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="OPENAI_API_BASE_URL" Target="OPENAI_API_BASE_URL" Default="https://api.openai.com/v1" Mode="" Description="Configures the OpenAI base API URL." Type="Variable" Display="always" Required="false" Mask="false">https://api.openai.com/v1</Config>
   <Config Name="OPENAI_API_KEY" Target="OPENAI_API_KEY" Default="" Mode="" Description="Sets the OpenAI API key, e.g. sk-124781258123." Type="Variable" Display="always" Required="false" Mask="true"/>
   <!-- Advanced settings -->
   <!-- Security -->
   <Config Name="WEBUI_AUTH" Target="WEBUI_AUTH" Default="true|false" Mode="" Description="This setting enables or disables authentication." Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="CORS_ALLOW_ORIGIN" Target="CORS_ALLOW_ORIGIN" Default="*" Mode="" Description="Sets the allowed origins for Cross-Origin Resource Sharing (CORS). Smicolon ';' separated list of allowed origins." Type="Variable" Display="advanced" Required="false" Mask="false">*</Config>
+  <Config Name="CORS_ALLOW_ORIGIN" Target="CORS_ALLOW_ORIGIN" Default="*" Mode="" Description="Sets the allowed origins for Cross-Origin Resource Sharing (CORS). Semicolon ';' separated list of allowed origins." Type="Variable" Display="advanced" Required="false" Mask="false">*</Config>
   <!-- App/Backend -->
   <Config Name="ENABLE_CHANNELS" Target="ENABLE_CHANNELS" Default="false|true" Mode="" Description="Enables or disables channel support." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="ENABLE_FOLDERS" Target="ENABLE_FOLDERS" Default="true|false" Mode="" Description="Enables or disables the folders feature, allowing users to organize their chats into folders in the sidebar." Type="Variable" Display="advanced" Required="false" Mask="false"/>
@@ -56,7 +53,6 @@ Set your OpenAI API key (not persistant)&#xD;
   <Config Name="ENABLE_ADMIN_ANALYTICS" Target="ENABLE_ADMIN_ANALYTICS" Default="true|false" Mode="" Description="Controls whether the Analytics tab is visible and accessible in the admin panel." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="ENABLE_EASTER_EGGS" Target="ENABLE_EASTER_EGGS" Default="true|false" Mode="" Description="Enables or disables easter egg features in the UI, such as special themes. Set to False to hide these optional novelty features from users." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="GLOBAL_LOG_LEVEL" Target="GLOBAL_LOG_LEVEL" Default="INFO|DEBUG|WARNING|ERROR|CRITICAL" Mode="" Description="Sets the global logging level for all Open WebUI components. " Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="ENABLE_EVALUATION_ARENA_MODELS" Target="ENABLE_EVALUATION_ARENA_MODELS" Default="true|false" Mode="" Description="Enables or disables evaluation arena models." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="ENABLE_MESSAGE_RATING" Target="ENABLE_MESSAGE_RATING" Default="true|false" Mode="" Description="Enables message rating feature." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="ENABLE_COMMUNITY_SHARING" Target="ENABLE_COMMUNITY_SHARING" Default="true|false" Mode="" Description="Controls whether users can share content with the Open WebUI Community and access community resources." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <!-- Misc -->

@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>zerobyte-agent</Name>
+  <Repository>ghcr.io/nicotsx/zerobyte-agent:latest</Repository>
+  <Registry>https://github.com/nicotsx/zerobyte/pkgs/container/zerobyte-agent</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/nicotsx/zerobyte/issues</Support>
+  <Project>https://zerobyte.app/</Project>
+  <ReadMe>https://github.com/nicotsx/zerobyte/blob/main/apps/docs/content/docs/guides/remote-agents.mdx</ReadMe>
+  <Overview>Remote agent for Zerobyte, the restic based backup tool. It backs up folders of this server straight to your backup repository, while you manage sources and schedules on your Zerobyte server. The agent connects to the Zerobyte server, so no port has to be opened here.
+
+Setup:
+1. On the Zerobyte server, set ENABLE_REMOTE_AGENTS=true and set BASE_URL to its HTTPS address.
+2. In Zerobyte, open Settings, Organization, Machines, click Connect machine and choose the Docker tab.
+3. Copy the server address and the connection code into this template and start the container within 15 minutes. The code works only once.
+
+Keep the agent on the same version as the Zerobyte server. Keep the Config folder, it holds the identity of this machine.</Overview>
+  <Category>Backup: Tools:Utilities</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/containers/zerobyte-agent.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/Joly0/unraid-templates/main/icons/zerobyte-agent-icon.png</Icon>
+  <ExtraParams>--hostname=zerobyte-agent</ExtraParams>
+  <PostArgs/>
+  <ExtraSearchTerms>restic backup remote agent</ExtraSearchTerms>
+  <Requires>A running //Zerobyte\\ server with remote agents enabled.</Requires>
+  <License>AGPL-3.0</License>
+  <TailscaleStateDir>/var/lib/zerobyte-agent/.tailscale_state</TailscaleStateDir>
+  <Config Name="Zerobyte Server URL" Target="ZEROBYTE_CONTROLLER_URL" Default="" Mode="" Description="HTTPS address of your Zerobyte server, for example https://zerobyte.example.com" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Connection Code" Target="ZEROBYTE_AGENT_ENROLLMENT_CODE" Default="" Mode="" Description="Single-use code from Connect machine in Zerobyte. It expires after 15 minutes. Only needed for the first start or to reconnect, you can empty it once the machine is online." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Backup Folder" Target="/data" Default="" Mode="ro" Description="Folder on this server that you want to back up. Read only. To restore into it, change the access mode to Read/Write and add &quot;allowRestore&quot;:true in Allowed Locations." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Allowed Locations" Target="ZEROBYTE_AGENT_ROOTS" Default="[{&quot;id&quot;:&quot;files-1&quot;,&quot;label&quot;:&quot;Files&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;allowBackup&quot;:true}]" Mode="" Description="JSON list of the container folders Zerobyte may use. For every extra folder, add a Path and one entry here with its own id and label. Do not change the id of an existing entry." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Config" Target="/var/lib/zerobyte-agent" Default="/mnt/user/appdata/zerobyte-agent/config" Mode="rw" Description="Identity and credential of this machine. Keep it across updates." Type="Path" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Cache" Target="/var/cache/zerobyte-agent" Default="/mnt/user/appdata/zerobyte-agent/cache" Mode="rw" Description="Restic cache. Avoids downloading the repository metadata again." Type="Path" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Allow Insecure HTTP" Target="ZEROBYTE_AGENT_ALLOW_INSECURE_HTTP" Default="false|true" Mode="" Description="Set to true only if the server address starts with http://. The same variable must then be true on the Zerobyte server. Credentials are sent unencrypted." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>

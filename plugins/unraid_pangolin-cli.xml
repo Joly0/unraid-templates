@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Containers>
   <Name>Pangolin CLI</Name>
-  <Description>Pangolin CLI to connect your Unraid Server to your Pangolin Instance. This is not Newt!</Description>
+  <Overview>Pangolin CLI to connect your Unraid Server to your Pangolin Instance. This is not Newt!</Overview>
   <PluginURL>https://raw.githubusercontent.com/Joly0/unraid-pangolin_cli/refs/heads/main/pangolin_cli.plg</PluginURL>
   <PluginAuthor>Joly0</PluginAuthor>
   <Support>https://forums.unraid.net/topic/199839-plugin-pangolin-cli/</Support>
