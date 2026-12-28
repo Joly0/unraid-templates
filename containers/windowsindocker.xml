@@ -4,7 +4,6 @@
   <Repository>dockurr/windows</Repository>
   <Registry>https://hub.docker.com/r/dockurr/windows</Registry>
   <Network>bridge</Network>
-  <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/dockur/windows/issues</Support>
@@ -24,9 +23,6 @@ https://github.com/dockur/windows/issues/720</Overview>
   <Icon>https://github.com/dockur/windows/raw/master/.github/logo.png</Icon>
   <ExtraParams>--cap-add=NET_ADMIN --stop-timeout=120 --device-cgroup-rule='c *:* rwm'</ExtraParams>
   <PostArgs/>
-  <CPUset/>
-  <DonateText/>
-  <DonateLink/>
   <Requires/>
   <Config Name="Version" Target="VERSION" Default="11|11l|11e|10|10l|10e|8e|7u|vu|xp|2k|2025|2022|2019|2016|2012|2008|2003|me|98|95|core11|tiny11|tiny10|reactos" Mode="" Description="Specify the installed Windows version.&#xD;&#xD;More Information: https://github.com/dockur/windows?tab=readme-ov-file#how-do-i-select-the-windows-version" Type="Variable" Display="always" Required="false" Mask="false">11</Config>
   <Config Name="WebUI Port" Target="8006" Default="8006" Mode="tcp" Description="Port for the web viewer, where you can follow the installation and use Windows." Type="Port" Display="always" Required="false" Mask="false">8006</Config>

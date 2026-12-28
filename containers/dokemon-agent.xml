@@ -4,7 +4,6 @@
   <Repository>productiveops/dokemon-agent:latest</Repository>
   <Registry>https://hub.docker.com/r/productiveops/dokemon-agent</Registry>
   <Network>bridge</Network>
-  <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/productiveops/dokemon/issues</Support>
@@ -17,9 +16,6 @@
   <Icon>https://raw.githubusercontent.com/Joly0/unraid-templates/main/icons/dokemon-agent-icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
-  <CPUset/>
-  <DonateText/>
-  <DonateLink/>
   <Requires>Dokemon Server</Requires>
   <Config Name="Docker socket" Target="/var/run/docker.sock" Default="" Mode="rw" Description="" Type="Path" Display="always" Required="false" Mask="false">/var/run/docker.sock</Config>
   <Config Name="SERVER URL" Target="SERVER_URL" Default="" Mode="" Description="This is the Server URL that needs to be configured first in your main dokemon instance" Type="Variable" Display="always" Required="false" Mask="false">https://YOUR_IP:9090</Config>

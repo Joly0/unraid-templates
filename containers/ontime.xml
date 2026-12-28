@@ -4,7 +4,6 @@
   <Repository>getontime/ontime</Repository>
   <Registry>https://hub.docker.com/r/getontime/ontime</Registry>
   <Network>bridge</Network>
-  <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/cpvalente/ontime/issues</Support>
@@ -24,9 +23,6 @@ With Ontime, you can plan, track your schedule, manage automation and cross-depa
   <Icon>https://raw.githubusercontent.com/cpvalente/ontime/master/apps/client/src/assets/images/ontime-logo.svg</Icon>
   <ExtraParams/>
   <PostArgs/>
-  <CPUset/>
-  <DonateText/>
-  <DonateLink/>
   <Requires/>
   <Config Name="Config" Target="/data/" Default="/mnt/user/appdata/ontime" Mode="rw" Description="Where Ontime keeps its projects and settings." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/ontime</Config>
   <Config Name="WebUI" Target="4001" Default="4001" Mode="tcp" Description="Port for the web interface." Type="Port" Display="always" Required="false" Mask="false">4001</Config>

@@ -23,6 +23,8 @@ PAGES = [
     ("/submit/help/repository-xml", {"Categories", "Image hosting"}),
 ]
 TAG_SECTIONS = ["Docker Template Fields", "Plugin Template Fields", "Submitter Profile Fields"]
+# Used by Unraid or Community Apps, but missing from the reference page.
+KNOWN_TAGS = {"CPUset", "DonateLink", "DonateText", "MyIP", "Plugin", "PluginAuthor", "TemplateURL"}
 SKIP = {"script", "style", "nav", "aside", "footer", "svg", "button"}
 
 
@@ -169,21 +171,24 @@ def main():
         OUT.write_text(new, encoding="utf-8")
         print(f"Wrote {OUT.relative_to(ROOT)}")
 
-    print("\nCategory errors in our templates:")
+    problems = []
     for file in sorted(ROOT.glob("containers/*.xml")) + sorted(ROOT.glob("plugins/*.xml")):
         values = (ET.parse(file).getroot().findtext("Category") or "").split()
         for problem in [v for v in values if v not in allowed] or ([] if values else ["no category"]):
-            print(f"  {file.name}: {problem}")
+            problems.append(f"  {file.name}: {problem}")
 
-    print("\nTags in our templates that the reference does not list:")
+    print("\nCategory errors in our templates:" if problems else "\nNo category errors.", *problems, sep="\n")
+
+    unknown = []
     for folder, section in (("containers", TAG_SECTIONS[0]), ("plugins", TAG_SECTIONS[1])):
         users = {}
         for file in sorted((ROOT / folder).glob("*.xml")):
             for element in ET.parse(file).getroot():
-                if isinstance(element.tag, str) and element.tag not in new_tags[section]:
+                if isinstance(element.tag, str) and element.tag not in new_tags[section] | KNOWN_TAGS:
                     users.setdefault(element.tag, []).append(file.name)
         for tag, files in sorted(users.items()):
-            print(f"  <{tag}> in {folder}/: {', '.join(dict.fromkeys(files))}")
+            unknown.append(f"  <{tag}> in {folder}/: {', '.join(dict.fromkeys(files))}")
+    print("\nUnknown tags in our templates:" if unknown else "\nNo unknown tags.", *unknown, sep="\n")
 
 
 if __name__ == "__main__":

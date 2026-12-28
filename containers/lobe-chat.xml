@@ -4,7 +4,6 @@
   <Repository>lobehub/lobe-chat</Repository>
   <Registry>https://hub.docker.com/r/lobehub/lobe-chat</Registry>
   <Network>bridge</Network>
-  <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/lobehub/lobe-chat/issues</Support>
@@ -25,9 +24,6 @@ OPENAI_PROXY_URL=https://api-proxy.com/v1</Overview>
   <Icon>https://raw.githubusercontent.com/Joly0/unraid-templates/main/icons/lobe-chat-icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
-  <CPUset/>
-  <DonateText/>
-  <DonateLink/>
   <Requires>Requires an OpenAI API Key</Requires>
   <Config Name="WebUI" Target="3210" Default="3210" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">3210</Config>
   <Config Name="OPENAI API Key" Target="OPENAI_API_KEY" Default="" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="true"></Config>

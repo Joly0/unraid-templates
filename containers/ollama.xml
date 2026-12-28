@@ -10,7 +10,6 @@
     <ExtraParams>--device=/dev/kfd --device=/dev/dri</ExtraParams>
   </Branch>
   <Network>bridge</Network>
-  <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/ollama/ollama/issues</Support>
@@ -42,9 +41,6 @@ Docs: https://docs.ollama.com/
   <Icon>https://raw.githubusercontent.com/Joly0/unraid-templates/main/icons/ollama-icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
-  <CPUset/>
-  <DonateText/>
-  <DonateLink/>
   <Requires>For Nvidia GPUs: Nvidia-Driver plugin. For AMD GPUs: Radeon-TOP plugin.</Requires>
   <Config Name="Data" Target="/root/.ollama" Default="/mnt/user/appdata/ollama" Mode="rw" Description="Where Ollama stores its models. They can take up a lot of space." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/ollama</Config>
   <Config Name="API Interface Port" Target="11434" Default="11434" Mode="tcp" Description="Port number where ollama listens on." Type="Port" Display="always" Required="true" Mask="false">11434</Config>

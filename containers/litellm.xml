@@ -4,7 +4,6 @@
   <Repository>ghcr.io/berriai/litellm:main-latest</Repository>
   <Registry>https://github.com/BerriAI/litellm/pkgs/container/litellm</Registry>
   <Network>bridge</Network>
-  <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/BerriAI/litellm/issues</Support>
@@ -24,9 +23,6 @@ The API works with the config file alone. The web UI login, virtual keys and spe
   <Icon>https://raw.githubusercontent.com/Joly0/unraid-templates/main/icons/litellm-icon.png</Icon>
   <ExtraParams/>
   <PostArgs>--config /app/config.yaml --detailed_debug</PostArgs>
-  <CPUset/>
-  <DonateText/>
-  <DonateLink/>
   <Requires>Requires the config.yaml to be placed manually at the volume location&#xD;
   Example can be found here:&#xD;
   https://github.com/BerriAI/litellm/tree/main/litellm/proxy/example_config_yaml</Requires>

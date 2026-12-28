@@ -4,7 +4,6 @@
   <Repository>ghcr.io/netz-sg/finscope:latest</Repository>
   <Registry>https://github.com/netz-sg/finscope/pkgs/container/finscope</Registry>
   <Network>bridge</Network>
-  <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/netz-sg/finscope/issues</Support>
@@ -20,9 +19,6 @@
   <Icon>https://github.com/Joly0/unraid-templates/blob/main/icons/finscope_icon.png?raw=true</Icon>
   <ExtraParams/>
   <PostArgs/>
-  <CPUset/>
-  <DonateText/>
-  <DonateLink/>
   <Requires>Jellyfin</Requires>
   <Config Name="WebUI" Target="80" Default="" Mode="tcp" Description="Port for the web interface." Type="Port" Display="always" Required="true" Mask="false">4687</Config>
   <Config Name="Data path" Target="/data" Default="" Mode="rw" Description="Where FinScope keeps its database and settings." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/finscope</Config>

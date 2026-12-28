@@ -4,7 +4,6 @@
   <Repository>opencloudeu/opencloud-rolling</Repository>
   <Registry>https://hub.docker.com/r/opencloudeu/opencloud-rolling</Registry>
   <Network>bridge</Network>
-  <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/opencloud-eu/opencloud/issues</Support>
@@ -23,9 +22,6 @@ Before first run: &#xD;
   <Icon>https://raw.githubusercontent.com/Joly0/unraid-templates/main/icons/opencloud-icon.png</Icon>
   <ExtraParams>--entrypoint /bin/sh</ExtraParams>
   <PostArgs>-c "opencloud init || true; opencloud server"</PostArgs>
-  <CPUset/>
-  <DonateText/>
-  <DonateLink/>
   <Requires/>
   <Config Name="Config" Target="/etc/opencloud" Default="/mnt/user/appdata/opencloud/config" Mode="rw" Description="" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/opencloud/config</Config>
   <Config Name="Data" Target="/var/lib/opencloud" Default="" Mode="rw" Description="Where OpenCloud stores files" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/opencloud/data</Config>

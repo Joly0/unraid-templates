@@ -14,7 +14,6 @@
     <ExtraParams>--add-host=host.docker.internal:host-gateway --gpus=all</ExtraParams>
   </Branch>
   <Network>bridge</Network>
-  <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/open-webui/open-webui/issues</Support>
@@ -37,9 +36,6 @@ NOTE: Most settings below are saved in the database at the first start. Later ch
   <Icon>https://raw.githubusercontent.com/open-webui/open-webui/main/static/favicon.png</Icon>
   <ExtraParams>--add-host=host.docker.internal:host-gateway</ExtraParams>
   <PostArgs/>
-  <CPUset/>
-  <DonateText/>
-  <DonateLink/>
   <Requires/>
   <Config Name="Data" Target="/app/backend/data" Default="/mnt/user/appdata/open-webui" Mode="rw" Description="Where Open WebUI keeps its database, chats, uploads and downloaded models." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/open-webui</Config>
   <Config Name="WebUI Port" Target="8080" Default="8080" Mode="tcp" Description="Sets the port to run Open WebUI from." Type="Port" Display="always" Required="true" Mask="false">8080</Config>

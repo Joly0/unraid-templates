@@ -4,7 +4,6 @@
   <Repository>ghcr.io/lodestone-team/lodestone_core</Repository>
   <Registry/>
   <Network>bridge</Network>
-  <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/Lodestone-Team/lodestone/issues</Support>
@@ -20,9 +19,6 @@
   <Icon>https://raw.githubusercontent.com/Joly0/unraid-templates/main/icons/lodestone-icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
-  <CPUset/>
-  <DonateText/>
-  <DonateLink/>
   <Requires/>
   <Config Name="service" Target="16662" Default="" Mode="tcp" Description="Port of Lodestone. The dashboard and the desktop app connect to it." Type="Port" Display="always" Required="false" Mask="false">16662</Config>
   <Config Name="lodestone" Target="/home/user/.lodestone" Default="" Mode="rw" Description="Where Lodestone keeps its settings and the game servers." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/lodestone</Config>
