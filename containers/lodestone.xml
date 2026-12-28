@@ -12,7 +12,10 @@
   <ExtraSearchTerms>minecraft game server hosting</ExtraSearchTerms>
   <License>AGPL-3.0</License>
   <Discord>https://discord.gg/PkHXRQXkf6</Discord>
-  <Overview>A free, open source server hosting tool for Minecraft and other multiplayers</Overview>
+  <Deprecated>true</Deprecated>
+  <Overview>DEPRECATED: The Lodestone Docker image has not been updated since June 2024, although the project itself is still being developed. Existing installs keep running, but get no more updates. For current versions, see the project page: https://github.com/Lodestone-Team/lodestone
+
+A free, open source server hosting tool for Minecraft and other multiplayers</Overview>
   <Category>Cloud: GameServers: Network:Web</Category>
   <WebUI>http://[IP]:[PORT:16662]</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/containers/lodestone.xml</TemplateURL>

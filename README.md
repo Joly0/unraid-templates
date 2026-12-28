@@ -7,7 +7,6 @@ My Docker templates and plugins for Unraid. You can install them from **Communit
 - [finscope](https://github.com/netz-sg/finscope)
 - [gluetun-webui](https://github.com/Sir-Scuzza/gluetun-webui)
 - [LiteLLM](https://github.com/BerriAI/litellm)
-- [Lodestone](https://github.com/Lodestone-Team/lodestone)
 - [NPMplus](https://github.com/ZoeyVid/NPMplus)
 - [ollama](https://ollama.com/)
 - [ontime](https://github.com/cpvalente/ontime)
@@ -21,6 +20,7 @@ Deprecated, no longer maintained here:
 - [dokemon-agent](https://dokemon.dev/)
 - [dokemon](https://dokemon.dev/)
 - [lobe-chat](https://github.com/lobehub/lobe-chat)
+- [Lodestone](https://github.com/Lodestone-Team/lodestone)
 - [opencloud](https://opencloud.eu/)
 
 ## Plugins
