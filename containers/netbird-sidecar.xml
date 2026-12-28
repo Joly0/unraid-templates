@@ -8,19 +8,24 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/Joly0/unraid-templates/issues</Support>
   <Project>https://github.com/netbirdio/netbird</Project>
-  <Overview>NetBird client in its own container, meant to be shared by other containers. It joins a NetBird network, and every container that uses it as its network joins it too, so all of them together share one NetBird IP and one set of ports. Unlike a client on the host network, this one has its own network stack, so it can run beside the NetBird plugin, which connects the server itself.
+  <Overview>NetBird client in its own container, for giving single containers access to a NetBird network. It has its own NetBird name, address and access rules, separate from the server, so it can run beside the NetBird plugin.
 
-Setup:
-1. Start this container with a setup key from the NetBird dashboard so that it registers as a peer.
-2. For every container that should join the NetBird network, set its Network Type to container:netbird-sidecar.
-3. Remove the port mappings of those containers and add their ports to this container instead, because a container that uses another container as its network cannot publish ports of its own. The containers behind this one all share one set of ports, so do not use the same port twice.
-4. Put this container above them in the autostart order, so that it is up before they start.
-5. If you restart this container by hand, restart the containers behind it too, so that they get their network back.</Overview>
+One sidecar per app (recommended):
+1. Name this container after the app, for example myapp-netbird, and give it its own Appdata folder and Peer Hostname.
+2. Set its Network Type to Container and select the app. The app keeps its own network and port settings.
+3. Start it with a setup key from the NetBird dashboard, and put it below the app in the autostart order.
+It restarts itself when the app restarts. If you stop the app and start it again later, start this container too. When the app is updated or edited, Unraid rebuilds this container the next time you open the Docker page.
+
+One sidecar shared by several apps:
+1. Leave the Network Type of this container on bridge and start it with a setup key.
+2. Set the Network Type of each app to Container and select this container. Remove the ports of the apps and add them here. All apps share one NetBird address, so no port can be used twice.
+3. Put this container above the apps in the autostart order. Every change to it interrupts all of them.</Overview>
   <Category>Network:VPN</Category>
   <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/containers/netbird-sidecar.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/Joly0/unraid-templates/refs/heads/main/icons/netbird-icon.png</Icon>
-  <ExtraParams>--cap-add=NET_ADMIN --restart=unless-stopped</ExtraParams>
-  <PostArgs/>
+  <ExtraParams>--cap-add=NET_ADMIN --restart=unless-stopped --entrypoint sh</ExtraParams>
+  <!-- Runs the NetBird entrypoint and exits when the network of the app is gone, so that Docker restarts this container into the new one. -->
+  <PostArgs>-c '/usr/local/bin/netbird-entrypoint.sh &amp; p=$!; trap "kill $p" TERM INT; while kill -0 $p 2&gt;/dev/null &amp;&amp; [ -e /sys/class/net/eth0 ]; do sleep 2 &amp; wait $!; done; kill $p 2&gt;/dev/null; wait $p; sleep 3; exit 1'</PostArgs>
   <Config Name="Appdata" Target="/var/lib/netbird" Default="/mnt/user/appdata/netbird-sidecar" Mode="rw" Description="Where NetBird keeps its identity and private key. Deleting this folder means the peer has to be registered again." Type="Path" Display="advanced" Required="true" Mask="false"/>
   <Config Name="Tunnel Device" Target="" Default="/dev/net/tun" Mode="" Description="Kernel tunnel device NetBird needs for its VPN interface. The containers behind this one cannot use NetBird without it." Type="Device" Display="advanced" Required="true" Mask="false">/dev/net/tun</Config>
   <Config Name="Management URL" Target="NB_MANAGEMENT_URL" Default="https://api.netbird.io:443" Mode="" Description="Address of the NetBird management service. Change it only if you run NetBird self-hosted." Type="Variable" Display="always" Required="true" Mask="false"/>
