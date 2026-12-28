@@ -9,7 +9,10 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/netz-sg/finscope/issues</Support>
   <Project>https://github.com/netz-sg/finscope</Project>
-  <ReadMe/>
+  <ReadMe>https://github.com/netz-sg/finscope/blob/main/README.md</ReadMe>
+  <ExtraSearchTerms>jellyfin statistics monitoring dashboard</ExtraSearchTerms>
+  <Screenshot>https://raw.githubusercontent.com/netz-sg/finscope/main/Screenshots/dashboard-overview.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/netz-sg/finscope/main/Screenshots/deep-analytics.png</Screenshot>
   <Overview>A monitoring and analytics dashboard for Jellyfin. Keep an eye on active streams, user activity, library stats, and server health -- all in one place, with a glass-morphism UI inspired by Apple's Spatial Design.</Overview>
   <Category>Tools: Network:Web</Category>
   <WebUI>http://[IP]:[PORT:80]</WebUI>

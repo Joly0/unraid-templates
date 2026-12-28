@@ -9,6 +9,10 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/Lodestone-Team/lodestone/issues</Support>
   <Project>https://github.com/Lodestone-Team/lodestone</Project>
+  <ReadMe>https://github.com/Lodestone-Team/lodestone/wiki/Docker-Support</ReadMe>
+  <ExtraSearchTerms>minecraft game server hosting</ExtraSearchTerms>
+  <License>AGPL-3.0</License>
+  <Discord>https://discord.gg/PkHXRQXkf6</Discord>
   <Overview>A free, open source server hosting tool for Minecraft and other multiplayers</Overview>
   <Category>Cloud: GameServers: Network:Web</Category>
   <WebUI>http://[IP]:[PORT:16662]</WebUI>

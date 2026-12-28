@@ -9,6 +9,12 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/cpvalente/ontime/issues</Support>
   <Project>https://github.com/cpvalente/ontime</Project>
+  <ReadMe>https://docs.getontime.no/</ReadMe>
+  <ExtraSearchTerms>event rundown timer stage show cue</ExtraSearchTerms>
+  <License>GPL-3.0</License>
+  <Discord>https://discord.com/invite/eje3CSUEXm</Discord>
+  <Screenshot>https://raw.githubusercontent.com/cpvalente/ontime/master/.github/aux-images/demo-slide1.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/cpvalente/ontime/master/.github/aux-images/demo-slide2.webp</Screenshot>
   <Overview>Ontime is a browser-based application that manages event rundowns, scheduling, and cueing.&#xD;
 With Ontime, you can plan, track your schedule, manage automation and cross-department show information all in one place.
 </Overview>

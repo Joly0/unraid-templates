@@ -9,6 +9,10 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/dockur/windows/issues</Support>
   <Project>https://github.com/dockur/windows</Project>
+  <ReadMe>https://github.com/dockur/windows/blob/master/readme.md</ReadMe>
+  <ExtraSearchTerms>windows vm virtual machine kvm rdp dockur</ExtraSearchTerms>
+  <License>MIT</License>
+  <Video>https://www.youtube.com/watch?v=xhGYobuG508</Video>
   <Overview>Windows inside a Docker container.&#xD;
 IMPORTANT: Might not work correctly (or at all) with BTRFS filesystems on Unraid. See the FAQ on the Github page for support.&#xD;
 More Information:&#xD;
@@ -45,4 +49,9 @@ https://github.com/dockur/windows/issues/720</Overview>
   <Config Name="KVM" Target="" Default="" Mode="" Description="" Type="Device" Display="advanced" Required="false" Mask="false">/dev/kvm</Config>
   <Config Name="TUN" Target="" Default="" Mode="" Description="" Type="Device" Display="advanced" Required="false" Mask="false">/dev/net/tun</Config>
   <Config Name="VHost" Target="" Default="" Mode="" Description="" Type="Device" Display="advanced" Required="false" Mask="false">/dev/vhost-net</Config>
+  <Config Name="Protect Web Viewer" Target="PROTECT" Default="N|Y" Mode="" Description="Y asks for the username and password above before the web viewer opens. Recommended if others can reach the port." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Audio" Target="AUDIO" Default="N|Y" Mode="" Description="Streams the sound of Windows to the web viewer." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Product Key" Target="KEY" Default="" Mode="" Description="Windows product key used to install and activate Windows." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Disk Format" Target="DISK_FMT" Default="raw|qcow2" Mode="" Description="raw is faster, qcow2 supports snapshots. Only set it before the first start." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Install Scripts" Target="/oem" Default="" Mode="rw" Description="Folder with your own files. It is copied to C:\OEM and its install.bat runs at the end of the Windows setup." Type="Path" Display="advanced" Required="false" Mask="false"/>
 </Container>

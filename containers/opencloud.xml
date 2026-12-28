@@ -17,9 +17,9 @@ Before first run: &#xD;
 1. Create the directories with chmod 751&#xD;
 2. Set the owner to the user with UID 1000&#xD;
 </Overview>
-  <Category/>
+  <Category>Cloud: Tools:Utilities</Category>
   <WebUI>https://[IP]:[PORT:9200]</WebUI>
-  <TemplateURL/>
+  <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/containers/opencloud.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/Joly0/unraid-templates/main/icons/opencloud-icon.png</Icon>
   <ExtraParams>--entrypoint /bin/sh</ExtraParams>
   <PostArgs>-c "opencloud init || true; opencloud server"</PostArgs>

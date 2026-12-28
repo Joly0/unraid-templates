@@ -8,20 +8,29 @@
     <Tag>slim</Tag>
     <TagDescription>For environments with limited storage or bandwidth, Open WebUI offers slim image variants that exclude pre-bundled models. These images are significantly smaller but download required models (whisper, embedding models) on first use.</TagDescription>
   </Branch>
+  <Branch>
+    <Tag>cuda</Tag>
+    <TagDescription>With Nvidia GPU support for local speech recognition and embeddings. Needs the Nvidia-Driver plugin. Not needed to use Ollama on a GPU.</TagDescription>
+    <ExtraParams>--add-host=host.docker.internal:host-gateway --gpus=all</ExtraParams>
+  </Branch>
   <Network>bridge</Network>
   <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/open-webui/open-webui/issues</Support>
   <Project>https://github.com/open-webui/open-webui</Project>
+  <ReadMe>https://docs.openwebui.com/reference/env-configuration</ReadMe>
+  <ExtraSearchTerms>ollama openai chatgpt llm chat rag gui</ExtraSearchTerms>
+  <License>Open WebUI License</License>
+  <Discord>https://discord.gg/5rJgQTnV4s</Discord>
+  <Reddit>https://www.reddit.com/r/OpenWebUI</Reddit>
   <Overview>(Formerly Ollama WebUI)&#xD;
 ChatGPT-Style Web Interface for various LLM runners, including Ollama and OpenAI-compatible APIs&#xD;
 &#xD;
 IMPORTANT: Make sure to add the following environment variable to your ollama container&#xD;
 - OLLAMA_ORIGINS=*&#xD;
   &#xD;
-Set your OpenAI API key (not persistent)&#xD;
-- OPENAI_API_KEY</Overview>
+NOTE: Most settings below are saved in the database at the first start. Later changes in this template are then ignored, change them in the admin settings instead or set ENABLE_PERSISTENT_CONFIG to false.</Overview>
   <Category>AI: Tools: Network:Web</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/containers/open-webui.xml</TemplateURL>
@@ -40,11 +49,27 @@ Set your OpenAI API key (not persistent)&#xD;
   <Config Name="ENABLE_OPENAI_API" Target="ENABLE_OPENAI_API" Default="true|false" Mode="" Description="Enables the use of OpenAI APIs." Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="OPENAI_API_BASE_URL" Target="OPENAI_API_BASE_URL" Default="https://api.openai.com/v1" Mode="" Description="Configures the OpenAI base API URL." Type="Variable" Display="always" Required="false" Mask="false">https://api.openai.com/v1</Config>
   <Config Name="OPENAI_API_KEY" Target="OPENAI_API_KEY" Default="" Mode="" Description="Sets the OpenAI API key, e.g. sk-124781258123." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="WEBUI_URL" Target="WEBUI_URL" Default="" Mode="" Description="Address where you open Open WebUI, for example https://chat.example.com. Needed for single sign-on and links in notifications." Type="Variable" Display="always" Required="false" Mask="false"/>
   <!-- Advanced settings -->
+  <Config Name="ENABLE_PERSISTENT_CONFIG" Target="ENABLE_PERSISTENT_CONFIG" Default="true|false" Mode="" Description="true: settings saved in the admin panel win over this template. false: this template wins at every start, and changes made in the admin panel are lost at a restart." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <!-- Security -->
   <Config Name="WEBUI_AUTH" Target="WEBUI_AUTH" Default="true|false" Mode="" Description="This setting enables or disables authentication." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="CORS_ALLOW_ORIGIN" Target="CORS_ALLOW_ORIGIN" Default="*" Mode="" Description="Sets the allowed origins for Cross-Origin Resource Sharing (CORS). Semicolon ';' separated list of allowed origins." Type="Variable" Display="advanced" Required="false" Mask="false">*</Config>
+  <Config Name="ENABLE_SIGNUP" Target="ENABLE_SIGNUP" Default="true|false" Mode="" Description="Allows new users to register." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="DEFAULT_USER_ROLE" Target="DEFAULT_USER_ROLE" Default="pending|user|admin" Mode="" Description="Role of new users. pending: an admin has to approve them first." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <!-- Single sign-on (OpenID Connect) -->
+  <Config Name="ENABLE_OAUTH_SIGNUP" Target="ENABLE_OAUTH_SIGNUP" Default="false|true" Mode="" Description="Creates an account when a new user signs in through single sign-on." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="OAUTH_PROVIDER_NAME" Target="OAUTH_PROVIDER_NAME" Default="SSO" Mode="" Description="Name on the sign-in button." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="OPENID_PROVIDER_URL" Target="OPENID_PROVIDER_URL" Default="" Mode="" Description="OpenID configuration address of your provider (Authentik, Authelia, Keycloak). It ends with /.well-known/openid-configuration" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="OAUTH_CLIENT_ID" Target="OAUTH_CLIENT_ID" Default="" Mode="" Description="Client ID from your provider." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="OAUTH_CLIENT_SECRET" Target="OAUTH_CLIENT_SECRET" Default="" Mode="" Description="Client secret from your provider." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <!-- Web search and documents -->
+  <Config Name="ENABLE_WEB_SEARCH" Target="ENABLE_WEB_SEARCH" Default="false|true" Mode="" Description="Allows models to search the web." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="WEB_SEARCH_ENGINE" Target="WEB_SEARCH_ENGINE" Default="" Mode="" Description="Search provider, for example searxng, duckduckgo or brave." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="SEARXNG_QUERY_URL" Target="SEARXNG_QUERY_URL" Default="" Mode="" Description="Only for searxng, for example http://SERVER_IP:8080/search?q=&lt;query&gt;" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="EMBEDDING_ENGINE" Target="EMBEDDING_ENGINE" Default="" Mode="" Description="Engine that indexes your documents. Empty uses the built-in one, otherwise ollama or openai." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <!-- App/Backend -->
+  <Config Name="OFFLINE_MODE" Target="OFFLINE_MODE" Default="false|true" Mode="" Description="Stops update checks and automatic model downloads." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="ENABLE_CHANNELS" Target="ENABLE_CHANNELS" Default="false|true" Mode="" Description="Enables or disables channel support." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="ENABLE_FOLDERS" Target="ENABLE_FOLDERS" Default="true|false" Mode="" Description="Enables or disables the folders feature, allowing users to organize their chats into folders in the sidebar." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="ENABLE_NOTES" Target="ENABLE_NOTES" Default="true|false" Mode="" Description="Enables or disables the notes feature, allowing users to create and manage personal notes within Open WebUI." Type="Variable" Display="advanced" Required="false" Mask="false"/>

@@ -10,6 +10,9 @@
   <Support>https://github.com/ZoeyVid/NPMplus/issues</Support>
   <Project>https://github.com/ZoeyVid/NPMplus</Project>
   <ReadMe>https://github.com/ZoeyVid/NPMplus/blob/develop/README.md</ReadMe>
+  <ExtraSearchTerms>nginx proxy manager npm reverse proxy ssl letsencrypt certificate crowdsec http3</ExtraSearchTerms>
+  <License>AGPL-3.0</License>
+  <Discord>https://discord.gg/y8DhYhv427</Discord>
   <Overview>NPMplus is a fork of NPM (Nginx-Proxy-Manager) with many useful features like support for http/3 (Quic), Crowdsec or Modsecurity. &#xD;
 You can read about all the features here https://github.com/ZoeyVid/NPMplus#list-of-some-changes&#xD;
 &#xD;
@@ -18,7 +21,7 @@ You can migrate from NPM to NPMplus. Read how in the "Read Me First" section in 
 ATTENTION: You can migrate from NPM to NPMplus, BUT you can&#xB4;t migrate back. SO BACKUP YOUR NPM DATA! You have been warned.&#xD;
 &#xD;
 You can read more about the variables and ports you can use for this image here https://github.com/ZoeyVid/NPMplus/blob/develop/compose.yaml</Overview>
-  <Category>Network:Web Network:Proxy: Tools:Utilities</Category>
+  <Category>Network:Web Network:Proxy Tools:Utilities</Category>
   <WebUI>https://[IP]:[PORT:81]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/refs/heads/main/containers/npmplus.xml</TemplateURL>
   <Icon>https://github.com/Joly0/unraid-templates/blob/main/icons/npmplus_logo-256.png?raw=true</Icon>
@@ -41,4 +44,10 @@ You can read more about the variables and ports you can use for this image here 
   
   <Config Name="Enable Goaccess" Target="GOA" Default="false" Mode="" Description="If you want to use Goaccess instead of logrotate, set this to true. The dashboard is then served under /goaccess of the NPMplus web UI, for logged in admins only" Type="Variable" Display="always" Required="false" Mask="false">false</Config>
   <Config Name="WebServer" Target="/var/www" Default="/mnt/cache/appdata/npmplus/www" Mode="rw" Description="Optional, if you want to use it as webserver for html/php" Type="Path" Display="advanced" Required="false" Mask="false">/mnt/cache/appdata/npmplus/www</Config>
+  <Config Name="Cookie Secret" Target="COOKIE_SECRET" Default="" Mode="" Description="Keeps you logged in to the web UI across restarts. At least 64 characters, for example from: openssl rand -hex 32. Empty creates a new secret at every start." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Trust Cloudflare" Target="TRUST_CLOUDFLARE" Default="false|true" Mode="" Description="Set to true if your domains go through the Cloudflare proxy, so logs and access lists see the real visitor IP." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Trusted Proxies" Target="TRUST_IP" Default="" Mode="" Description="IPs or subnets of other reverse proxies in front of NPMplus, separated by spaces, for example 10.0.0.0/8 192.168.1.5" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Default Certificate ID" Target="DEFAULT_CERT_ID" Default="0" Mode="" Description="ID of the certificate for requests that match no host. 0 uses a self-signed dummy certificate." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Write Access Logs" Target="LOGROTATE" Default="false|true" Mode="" Description="Writes access logs to the nginx/logs folder in Data and rotates them daily. Needed for CrowdSec." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Log Files to Keep" Target="LOGROTATIONS" Default="3" Mode="" Description="How many rotated access logs are kept." Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>

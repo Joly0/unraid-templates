@@ -7,6 +7,7 @@
   <Branch>
     <Tag>rocm</Tag>
     <TagDescription>Use for AMD</TagDescription>
+    <ExtraParams>--device=/dev/kfd --device=/dev/dri</ExtraParams>
   </Branch>
   <Network>bridge</Network>
   <MyIP/>
@@ -14,6 +15,10 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/ollama/ollama/issues</Support>
   <Project>https://ollama.com/</Project>
+  <ReadMe>https://docs.ollama.com/docker</ReadMe>
+  <ExtraSearchTerms>llm ai llama gemma qwen deepseek local models</ExtraSearchTerms>
+  <License>MIT</License>
+  <Discord>https://discord.gg/ollama</Discord>
   <Overview>
 Official Ollama images for Nvidia or AMD GPUs.
 Intel Arc GPUs can work through Vulkan, if the container can access /dev/dri.
@@ -24,7 +29,7 @@ Extra Parameters needed for Nvidia:
   Additionally you can add a Variable called CUDA_VISIBLE_DEVICES to only use specific Nvidia GPU(s) by ID.
   Example: 0 or 0,1
 
-Extra Parameters needed for AMD:
+Extra Parameters needed for AMD (already set if you choose the rocm tag at install):
   --device='/dev/kfd' --device='/dev/dri'
   Additionally you can add a Variable called ROCR_VISIBLE_DEVICES to only use specific AMD GPU(s) by UUID.
   Example: GPU-67246603a11f0a21 or GPU-XXXXXXX,GPU-YYYYYYY
@@ -61,6 +66,8 @@ Docs: https://docs.ollama.com/
   <Config Name="OLLAMA_NOPRUNE" Target="OLLAMA_NOPRUNE" Default="false|true" Mode="" Description="If true, does not delete unused model blobs on startup." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="OLLAMA_NOHISTORY" Target="OLLAMA_NOHISTORY" Default="false|true" Mode="" Description="Disables the readline history in the interactive CLI." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="OLLAMA_VULKAN" Target="OLLAMA_VULKAN" Default="" Mode="" Description="Vulkan hardware acceleration. Leave empty for the default (on when the container can reach the GPU), false turns it off." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="OLLAMA_NO_CLOUD" Target="OLLAMA_NO_CLOUD" Default="false|true" Mode="" Description="true turns off the Ollama cloud features (remote models and web search)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="OLLAMA_IGPU_ENABLE" Target="OLLAMA_IGPU_ENABLE" Default="" Mode="" Description="Use of integrated GPUs. Leave empty to let Ollama decide, true turns it on, false turns it off." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="HTTP_PROXY" Target="HTTP_PROXY" Default="" Mode="" Description="Proxy for downloading models over HTTP." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="HTTPS_PROXY" Target="HTTPS_PROXY" Default="" Mode="" Description="Proxy for downloading models over HTTPS." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="NO_PROXY" Target="NO_PROXY" Default="" Mode="" Description="Comma-separate list of hosts/IPs that bypass the proxy." Type="Variable" Display="advanced" Required="false" Mask="false"/>

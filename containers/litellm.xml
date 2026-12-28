@@ -9,7 +9,15 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/BerriAI/litellm/issues</Support>
   <Project>https://github.com/BerriAI/litellm</Project>
-  <Overview>LiteLLM provides a proxy server to manage auth, loadbalancing, and spend tracking across 100+ LLMs. All in the OpenAI format.</Overview>
+  <ReadMe>https://docs.litellm.ai/docs/proxy/docker_quick_start</ReadMe>
+  <ExtraSearchTerms>llm proxy gateway openai anthropic ollama api</ExtraSearchTerms>
+  <License>MIT</License>
+  <Discord>https://discord.gg/wuPM9dRgDw</Discord>
+  <Overview>LiteLLM provides a proxy server to manage auth, loadbalancing, and spend tracking across 100+ LLMs. All in the OpenAI format.
+
+The API works with the config file alone. The web UI login, virtual keys and spend tracking need a PostgreSQL database. For that, add two variables to this template:
+- DATABASE_URL, for example postgresql://USER:PASSWORD@SERVER_IP:5432/litellm
+- LITELLM_SALT_KEY, a random key that encrypts stored provider keys. Do not change it later.</Overview>
   <Category>AI: Tools: Network:Web</Category>
   <WebUI>http://[IP]:[PORT:4000]/ui</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Joly0/unraid-templates/main/containers/litellm.xml</TemplateURL>
@@ -24,5 +32,5 @@
   https://github.com/BerriAI/litellm/tree/main/litellm/proxy/example_config_yaml</Requires>
   <Config Name="Config" Target="/app/config.yaml" Default="/mnt/user/appdata/litellm/config.yaml" Mode="rw" Description="The config file itself, not a folder. Create it before the first start, otherwise Docker creates a folder with this name. The container runs as user 65532, which must be able to read it." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/litellm/config.yaml</Config>
   <Config Name="API/WebUI" Target="4000" Default="4000" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">4000</Config>
-  <Config Name="Master Key" Target="LITELLM_MASTER_KEY" Default="" Mode="" Description="Password for the web UI (user admin) and key for management calls. Start it with sk-, for example: echo sk-$(openssl rand -hex 32)" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Master Key" Target="LITELLM_MASTER_KEY" Default="" Mode="" Description="Key for API and management calls. Also the web UI password (user admin), but the web UI only works with a database, see the description. Start it with sk-, for example: echo sk-$(openssl rand -hex 32)" Type="Variable" Display="always" Required="true" Mask="true"/>
 </Container>

@@ -9,6 +9,8 @@
   <Support>https://github.com/nicotsx/zerobyte/issues</Support>
   <Project>https://zerobyte.app/</Project>
   <ReadMe>https://github.com/nicotsx/zerobyte/blob/main/apps/docs/content/docs/guides/remote-agents.mdx</ReadMe>
+  <Discord>https://discord.gg/XjgVyXrcEH</Discord>
+  <Screenshot>https://raw.githubusercontent.com/nicotsx/zerobyte/main/screenshots/app-store/01-volumes.png</Screenshot>
   <Overview>Remote agent for Zerobyte, the restic based backup tool. It backs up folders of this server straight to your backup repository, while you manage sources and schedules on your Zerobyte server. The agent connects to the Zerobyte server, so no port has to be opened here.
 
 Setup:
